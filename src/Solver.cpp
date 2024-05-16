@@ -65,69 +65,177 @@ double haversine(double lat1, double lon1, double lat2, double lon2) {
     double a = pow(sin(dlat / 2), 2) + cos(lat1) * cos(lat2) * pow(sin(dlon / 2), 2);
     double c = 2 * atan2(sqrt(a), sqrt(1 - a));
 
-    // Calculate the distance.
     double distance = R * c;
 
     return distance;
 }
-double Solver::getDistance(Graph<string>* graph, const vector<string> &path) {
-    double result = 0.0;
-    for (int i = 0; i < path.size() - 1 ;i++) {
-        string v1 = path[i];
-        string v2 = path[i+1];
-        if(!graph->edgeExists(v1, v2)){
-            result += haversine(graph->findVertex(v1)->getLatitude(), graph->findVertex(v1)->getLongitude(),graph->findVertex(v2)->getLatitude(),graph->findVertex(v2)->getLongitude());
+double Solver::getDistance(Graph<string>* graph, const vector<string> &route) {
+    double totalDistance = 0.0;
+    for (int i = 0; i < route.size() - 1 ;i++) {
+        string currentVertex = route[i];
+        string nextVertex = route[i+1];
+        if(!graph->edgeExists(currentVertex, nextVertex)){
+            totalDistance += haversine(graph->findVertex(currentVertex)->getLatitude(), graph->findVertex(currentVertex)->getLongitude(),graph->findVertex(nextVertex)->getLatitude(),graph->findVertex(nextVertex)->getLongitude());
             continue;
         }
         else {
-            Vertex<string> *v = graph->findVertex(v1);
-            for(auto edge: v->getAdj()){
-                if(edge->getDest()->getInfo() == v2){
-                    result += edge->getWeight();
+            Vertex<string> *vertex = graph->findVertex(currentVertex);
+            for(auto edge: vertex->getAdj()){
+                if(edge->getDest()->getInfo() == nextVertex){
+                    totalDistance += edge->getWeight();
                     break;
                 }
             }
         }
     }
-    string final = path.back();
-    if(!graph->edgeExists(final,path[0])){
-        result += haversine(graph->findVertex(final)->getLatitude(), graph->findVertex(final)->getLongitude(),graph->findVertex(path[0])->getLatitude(),graph->findVertex(path[0])->getLongitude());
+    string lastVertex = route.back();
+    if(!graph->edgeExists(lastVertex,route[0])){
+        totalDistance += haversine(graph->findVertex(lastVertex)->getLatitude(), graph->findVertex(lastVertex)->getLongitude(),graph->findVertex(route[0])->getLatitude(),graph->findVertex(route[0])->getLongitude());
     }
     else{
-        Vertex<string> *v = graph->findVertex(final);
-        if (v != nullptr){
-            for(auto edge: v->getAdj()){
-                if(edge->getDest()->getInfo() == path[0]){
-                    result += edge->getWeight();
+        Vertex<string> *vertex = graph->findVertex(lastVertex);
+        if (vertex != nullptr){
+            for(auto edge: vertex->getAdj()){
+                if(edge->getDest()->getInfo() == route[0]){
+                    totalDistance += edge->getWeight();
                 }
             }
         }
     }
-    return result;
+    return totalDistance;
 }
 double Solver::triangularApproximation(Graph<string>* graph) {
-    double res=0.0;
-    vector<Edge<string>*> mst = graph->prim();
+    double totalDistance = 0.0;
+    vector<Edge<string>*> minimumSpanningTree = graph->prim();
 
-    unordered_map<string, bool> visited;
-    vector<string> preorder;
-    dfs(mst, mst[0]->getOrig(), visited, preorder);
+    unordered_map<string, bool> vertexVisitedStatus;
+    vector<string> traversalOrder;
+    triangularDfs(minimumSpanningTree, minimumSpanningTree[0]->getOrig(), vertexVisitedStatus, traversalOrder);
+
     cout << "Path: ";
-    for(const auto& vertex : preorder) {
+    for(const auto& vertex : traversalOrder) {
         cout << vertex << " ";
     }
     cout << "0" << endl;
-    res= getDistance(graph, preorder);
-    cout<<"Distance: "<<res<<endl;
-    return res;
+
+    totalDistance = getDistance(graph, traversalOrder);
+    cout << "Total Distance: " << totalDistance << endl;
+
+    return totalDistance;
 }
 
-void Solver::dfs(vector<Edge<string>*>& mst, Vertex<string>* vertex, unordered_map<string, bool>& visited, vector<string>& preorder) {
-    visited[vertex->getInfo()] = true;
-    preorder.push_back(vertex->getInfo());
-    for(auto edge: mst){
-        if(edge->getOrig()->getInfo() == vertex->getInfo() && !visited[edge->getDest()->getInfo()]){
-            dfs(mst, edge->getDest(), visited, preorder);
+void Solver::triangularDfs(vector<Edge<string>*>& minimumSpanningTree, Vertex<string>* currentVertex, unordered_map<string, bool>& vertexVisitedStatus, vector<string>& traversalSequence) {
+    vertexVisitedStatus[currentVertex->getInfo()] = true;
+    traversalSequence.push_back(currentVertex->getInfo());
+    for(auto edge: minimumSpanningTree){
+        if(edge->getOrig()->getInfo() == currentVertex->getInfo() && !vertexVisitedStatus[edge->getDest()->getInfo()]){
+            triangularDfs(minimumSpanningTree, edge->getDest(), vertexVisitedStatus, traversalSequence);
         }
     }
+}
+vector<string> Solver::greedyHeuristic(Graph<string>* graph) {
+    string currentVertex = "0";
+    unordered_map<string, bool> visited;
+    vector<string> path;
+    double totalDistance = 0.0;
+
+    path.push_back(currentVertex);
+    visited[currentVertex] = true;
+
+    while(path.size() < graph->getNumVertex()) {
+        double minDistance = INT32_MAX;
+        string closestVertex;
+        for(auto edge: graph->findVertex(currentVertex)->getAdj()) {
+            if(!visited[edge->getDest()->getInfo()] && edge->getWeight() < minDistance) {
+                minDistance = edge->getWeight();
+                closestVertex = edge->getDest()->getInfo();
+            }
+        }
+        currentVertex = closestVertex;
+        path.push_back(currentVertex);
+        visited[currentVertex] = true;
+
+        if(graph->edgeExists(path[path.size()-2], currentVertex)) {
+            totalDistance += graph->findEdge(path[path.size()-2], currentVertex)->getWeight();
+        } else {
+            totalDistance += haversine(graph->findVertex(path[path.size()-2])->getLatitude(), graph->findVertex(path[path.size()-2])->getLongitude(), graph->findVertex(currentVertex)->getLatitude(), graph->findVertex(currentVertex)->getLongitude());
+        }
+    }
+    path.push_back("0");
+
+    if(graph->edgeExists(path[path.size()-2], "0")) {
+        totalDistance += graph->findEdge(path[path.size()-2], "0")->getWeight();
+    } else {
+        totalDistance += haversine(graph->findVertex(path[path.size()-2])->getLatitude(), graph->findVertex(path[path.size()-2])->getLongitude(), graph->findVertex("0")->getLatitude(), graph->findVertex("0")->getLongitude());
+    }
+
+    cout << "Path: ";
+    for(const auto& vertex : path) {
+        cout << vertex << " ";
+    }
+    cout << endl;
+
+    cout << "Total Distance: " << totalDistance << endl;
+
+    return path;
+}
+double Solver::getCost(Graph<string>* graph, const vector<string>& path) {
+
+    return getDistance(graph, path);
+}
+
+vector<string> Solver::getNeighbor(const vector<string>& path) {
+    vector<string> newPath = path;
+    int size = newPath.size();
+    int i = 1 + rand() % (size - 2);
+    int j = 1 + rand() % (size - 2);
+    swap(newPath[i], newPath[j]);
+    return newPath;
+}
+
+
+double Solver::acceptanceProbability(double currentCost, double newCost, double temperature) {
+    if (newCost < currentCost) {
+        return 1.0;
+    }
+    return exp((currentCost - newCost) / temperature);
+}
+
+
+vector<string> Solver::simulatedAnnealing(Graph<string>* graph) {
+    double temperature = 10000.0;
+    double coolingRate = 0.003;
+
+    vector<string> currentPath = greedyHeuristic(graph);
+    double currentCost = getCost(graph, currentPath);
+
+    vector<string> bestPath = currentPath;
+    double bestCost = currentCost;
+
+    while (temperature > 1) {
+        vector<string> newPath = getNeighbor(currentPath);
+        double newCost = getCost(graph, newPath);
+
+        if (acceptanceProbability(currentCost, newCost, temperature) > ((double) rand() / (RAND_MAX))) {
+            currentPath = newPath;
+            currentCost = newCost;
+        }
+
+        if (currentCost < bestCost) {
+            bestPath = currentPath;
+            bestCost = currentCost;
+        }
+
+        temperature *= 1 - coolingRate;
+    }
+
+    cout << "Best Path: ";
+    for(const auto& vertex : bestPath) {
+        cout << vertex << " ";
+    }
+    cout << endl;
+
+    cout << "Best Cost: " << bestCost << endl;
+
+    return bestPath;
 }

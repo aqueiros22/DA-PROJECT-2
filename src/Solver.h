@@ -21,9 +21,19 @@ public:
 
     double getDistance(Graph<string> *graph, const vector<string> &path);
 
-    void dfs(vector<Edge<string>*>& mst, Vertex<string>* vertex, unordered_map<string, bool>& visited, vector<string>& preorder);
+    void triangularDfs(vector<Edge<string>*>& mst, Vertex<string>* vertex, unordered_map<string, bool>& visited, vector<string>& preorder);
 
     double triangularApproximation(Graph<string> *graph);
+
+    vector<string> greedyHeuristic(Graph<string> *graph);
+
+    double getCost(Graph<string> *graph, const vector<string> &path);
+
+    vector<string> getNeighbor(const vector<string> &path);
+
+    double acceptanceProbability(double currentCost, double newCost, double temperature);
+
+    vector<string> simulatedAnnealing(Graph<string>* graph);
 };
 
 

@@ -159,7 +159,7 @@ public:
     bool isDAG() const;
     bool dfsIsDAG(Vertex<T> *v) const;
     std::vector<T> topsort() const;
-
+    Edge<T> *findEdge(const T &source, const T &dest) const;
 
 
 protected:
@@ -172,6 +172,7 @@ protected:
      * Finds the index of the vertex with a given content.
      */
     int findVertexIdx(const T &in) const;
+
 
 };
 
@@ -416,6 +417,19 @@ bool Graph<T>::edgeExists(const T &source, const T &dest) {
         }
     }
     return false;
+}
+template <class T>
+Edge<T>* Graph<T>::findEdge(const T &source, const T &dest) const {
+    Vertex<T> *srcVertex = findVertex(source);
+    if (srcVertex == nullptr) {
+        return nullptr;
+    }
+    for (auto &edge : srcVertex->getAdj()) {
+        if (edge->getDest()->getInfo() == dest) {
+            return edge;
+        }
+    }
+    return nullptr;
 }
 
 /*

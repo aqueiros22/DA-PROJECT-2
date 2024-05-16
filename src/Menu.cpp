@@ -91,6 +91,8 @@ void Menu::actionMenu() {
         cout << "1. Change Graph" << endl;
         cout << "2. Backtracking Algorithm" << endl;
         cout << "3. Triangular Approximation Heuristic" << endl;
+        cout << "4. Greedy Heuristic" << endl;
+        cout << "5. Simulated Annealing" << endl;
         cout << "0. Exit" << endl;
         cin >> option;
 
@@ -111,6 +113,27 @@ void Menu::actionMenu() {
                 Solver().triangularApproximation(data.getGraph());
                 end1 = clock();
                 cout << "Time: " << (double)(end1 - start1) / CLOCKS_PER_SEC << "s" << endl;
+                break;
+            case 4:
+                clock_t start2, end2;
+                start2 = clock();
+                Solver().greedyHeuristic(data.getGraph());
+                end2 = clock();
+                cout << "Time: " << (double)(end2 - start2) / CLOCKS_PER_SEC << "s" << endl;
+                break;
+            case 5:
+                clock_t start3, end3;
+                start3 = clock();
+                Solver().greedyHeuristic(data.getGraph());
+                end3 = clock();
+                cout << "Time: " << (double)(end3 - start3) / CLOCKS_PER_SEC << "s" << endl;
+                break;
+            case 6:
+                clock_t start4, end4;
+                start4 = clock();
+                Solver().simulatedAnnealing(data.getGraph());
+                end4 = clock();
+                cout << "Time: " << (double)(end4 - start4) / CLOCKS_PER_SEC << "s" << endl;
                 break;
             case 0:
                 cout << "Exiting..." << endl;

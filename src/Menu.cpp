@@ -7,9 +7,15 @@
 
 using namespace std;
 
-
+/**
+ * @brief Constructor of the Menu class
+ */
 Menu::Menu() {}
 
+/**
+ * @brief Method that starts the menu with the options for selection the graph to read
+ * @timecomplexity O(1)
+ * */
 void Menu::start() {
     data.clearGraph();
     int option;
@@ -35,7 +41,10 @@ void Menu::start() {
             break;
     }
 }
-
+/**
+ * @brief Method that reads the toy graphs
+ * @timecomplexity O(1)
+ * */
 void Menu::readToyGraph() {
     int option;
     cout << "Choose which toy graph to read:" << endl;
@@ -48,7 +57,10 @@ void Menu::readToyGraph() {
     data.readToyGraphs(option);
     actionMenu();
 }
-
+/**
+ * @brief Method that reads the extra fully connected graphs
+ * @timecomplexity O(1)
+ * */
 void Menu::readExtraFullyConnectedGraph() {
     int option;
     cout << "Choose which extra fully connected graph to read:" << endl;
@@ -70,7 +82,10 @@ void Menu::readExtraFullyConnectedGraph() {
     data.readExtra(option);
     actionMenu();
 }
-
+/**
+ * @brief Method that reads the real-world graphs
+ * @timecomplexity O(1)
+ * */
 void Menu::readRealWorldGraph() {
     int option;
     cout << "Choose which real-world graph to read:" << endl;
@@ -83,9 +98,15 @@ void Menu::readRealWorldGraph() {
     data.readReal(option);
     actionMenu();
 }
-
+/**
+ * @brief Method that shows the menu with the options for the user to interact with the program
+ * @timecomplexity O(1)
+ * */
 void Menu::actionMenu() {
     int option;
+    clock_t start, end; // Declare variables here
+    pair<vector<string>, double> result;
+
     do {
         cout << "Choose an action:" << endl;
         cout << "1. Change Graph" << endl;
@@ -101,47 +122,42 @@ void Menu::actionMenu() {
                 this->start();
                 break;
             case 2:
-                clock_t start, end;
                 start = clock();
                 Solver().tspBacktracking(data.getGraph());
                 end = clock();
                 cout << "Time: " << (double)(end - start) / CLOCKS_PER_SEC << "s" << endl;
                 break;
             case 3:
-                clock_t start1, end1;
-                start1 = clock();
+                start = clock();
                 Solver().triangularApproximation(data.getGraph());
-                end1 = clock();
-                cout << "Time: " << (double)(end1 - start1) / CLOCKS_PER_SEC << "s" << endl;
+                end = clock();
+                cout << "Time: " << (double)(end - start) / CLOCKS_PER_SEC << "s" << endl;
                 break;
             case 4:
-                clock_t start2, end2;
-                start2 = clock();
-                Solver().greedyHeuristic(data.getGraph());
-                end2 = clock();
-                cout << "Time: " << (double)(end2 - start2) / CLOCKS_PER_SEC << "s" << endl;
+                start = clock();
+                result = Solver().greedyHeuristic(data.getGraph());
+                end = clock();
+                cout << "Time: " << (double)(end - start) / CLOCKS_PER_SEC << "s" << endl;
+                cout << "Path: ";
+                for (auto &i : result.first) {
+                    cout << i << " ";
+                }
+                cout << endl;
+                cout << "Cost: " << result.second << endl;
                 break;
             case 5:
-                clock_t start3, end3;
-                start3 = clock();
-                Solver().greedyHeuristic(data.getGraph());
-                end3 = clock();
-                cout << "Time: " << (double)(end3 - start3) / CLOCKS_PER_SEC << "s" << endl;
+                start = clock();
+                result = Solver().simulatedAnnealing(data.getGraph());
+                end = clock();
+                cout << "Time: " << (double)(end - start) / CLOCKS_PER_SEC << "s" << endl;
+                cout << "Path: ";
+                for (auto &i : result.first) {
+                    cout << i << " ";
+                }
+                cout << endl;
+                cout << "Cost: " << result.second << endl;
                 break;
-            case 6:
-                clock_t start4, end4;
-                start4 = clock();
-                Solver().simulatedAnnealing(data.getGraph());
-                end4 = clock();
-                cout << "Time: " << (double)(end4 - start4) / CLOCKS_PER_SEC << "s" << endl;
-                break;
-            case 0:
-                cout << "Exiting..." << endl;
 
-                break;
-            default:
-                cout << "Invalid option" << endl;
-                break;
         }
     } while (option != 0);
 }

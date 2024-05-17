@@ -3,19 +3,33 @@
 //
 
 #include "Data.h"
-
+/**
+ * @brief Constructor of the Data class
+ */
 Data::Data() {
     graph = new Graph<string>();
 }
-
+/**
+ * @brief Method that returns the graph
+ * @return the graph
+ * @timecomplexity O(1)
+ * */
 Graph<string>* Data::getGraph() {
     return graph;
 }
+/**
+ * @brief Method that clears the graph
+ * @timecomplexity O(1)
+ * */
 void Data::clearGraph() {
     delete graph;
     graph = new Graph<string>();
 }
-
+/**
+ * @brief Method that reads the toy graphs
+ * @param x the option of the toy graph to read
+ * @timecomplexity O(n) where n is the number of vertices in the graph
+ * */
 void Data::readToyGraphs(int x) {
     string filename;
     switch(x){
@@ -62,7 +76,11 @@ void Data::readToyGraphs(int x) {
         cout << "Error opening file" << endl;
     }
 }
-
+/**
+ * @brief Method that reads the extra fully connected graphs
+ * @param x the option of the extra fully connected graph to read
+ * @timecomplexity O(n) where n is the number of vertices in the graph
+ * */
 void Data::readExtra(int x) {
     string filename;
     switch(x){
@@ -126,7 +144,11 @@ void Data::readExtra(int x) {
         cout << "Error opening file" << endl;
     }
 }
-
+/**
+ * @brief Method that reads the real-world graphs
+ * @param x the option of the real-world graph to read
+ * @timecomplexity O(n) where n is the number of vertices in the graph
+ * */
 void Data::readReal(int x) {
     string f_edges;
     string f_nodes;

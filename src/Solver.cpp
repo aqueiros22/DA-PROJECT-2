@@ -6,15 +6,25 @@
 #include "Solver.h"
 #include <cmath>
 #include <unordered_map>
+#include <iomanip>
 
 #define R 6371.0
 
 using namespace std;
-
+/**
+ * @brief Constructor of the Solver class
+ */
 Solver::Solver() {
     this->bestCost = INT32_MAX;
 }
-
+/**
+ * @brief Method that performs a depth first search to find the best path for the TSP problem
+ * @param graph Graph that contains the vertices and edges
+ * @param current Current vertex
+ * @param cost Current cost of the path
+ * @param path Current path
+ * @timecomplexity O(2^N) where N is the number of vertices in the graph
+ * */
 void Solver::backtrackingDfs(Graph<string>* graph, Vertex<string>* current, double cost, vector<Vertex<string>*> &path) {
     if(cost >= bestCost  || (path.size() != graph->getNumVertex() && current->isVisited() && current->getInfo() == "0")){
         return;
@@ -38,7 +48,12 @@ void Solver::backtrackingDfs(Graph<string>* graph, Vertex<string>* current, doub
         path.pop_back();
     }
 }
-
+/**
+ * @brief Method that solves the TSP problem using backtracking
+ * @param graph Graph that contains the vertices and edges
+ * @return the cost of the best path
+ * @timecomplexity O(2^N) where N is the number of vertices in the graph
+ * */
 double Solver::tspBacktracking(Graph<string>* graph) {
     vector<Vertex<string>*> path;
     backtrackingDfs(graph, graph->findVertex("0"), 0, path);
@@ -52,8 +67,16 @@ double Solver::tspBacktracking(Graph<string>* graph) {
 }
 
 
-
-double haversine(double lat1, double lon1, double lat2, double lon2) {
+/**
+ * @brief Method that calculates the distance between two points using the haversine formula
+ * @param lat1 Latitude of the first point
+ * @param lon1 Longitude of the first point
+ * @param lat2 Latitude of the second point
+ * @param lon2 Longitude of the second point
+ * @return the distance between the two points
+ * @timecomplexity O(1)
+ * */
+double Solver::haversine(double lat1, double lon1, double lat2, double lon2) {
 
     lat1 = lat1 * M_PI / 180;
     lon1 = lon1 * M_PI / 180;
@@ -69,6 +92,13 @@ double haversine(double lat1, double lon1, double lat2, double lon2) {
 
     return distance;
 }
+/**
+ * @brief Method that calculates the distance of a path
+ * @param graph Graph that contains the vertices and edges
+ * @param route Path to calculate the distance
+ * @return the distance of the path
+ * @timecomplexity O(N) where N is the number of vertices in the graph
+ * */
 double Solver::getDistance(Graph<string>* graph, const vector<string> &route) {
     double totalDistance = 0.0;
     for (int i = 0; i < route.size() - 1 ;i++) {
@@ -104,6 +134,14 @@ double Solver::getDistance(Graph<string>* graph, const vector<string> &route) {
     }
     return totalDistance;
 }
+/**
+ * @brief Method that solves the TSP problem using the triangular approximation heuristic
+ * @param minimumSpanningTree Minimum spanning tree of the graph
+ * @param currentVertex Current vertex
+ * @param vertexVisitedStatus Map that contains the visited status of the vertices
+ * @param traversalOrder Order of the vertices visited
+ * @timecomplexity O(N) where N is the number of vertices in the graph
+ * */
 double Solver::triangularApproximation(Graph<string>* graph) {
     double totalDistance = 0.0;
     vector<Edge<string>*> minimumSpanningTree = graph->prim();
@@ -113,17 +151,29 @@ double Solver::triangularApproximation(Graph<string>* graph) {
     triangularDfs(minimumSpanningTree, minimumSpanningTree[0]->getOrig(), vertexVisitedStatus, traversalOrder);
 
     cout << "Path: ";
+    int count = 0;
     for(const auto& vertex : traversalOrder) {
         cout << vertex << " ";
+        count++;
+        if(count % 50 == 0) {
+            cout << endl;
+        }
     }
-    cout << "0" << endl;
+    cout <<"0" << endl;
 
     totalDistance = getDistance(graph, traversalOrder);
-    cout << "Total Distance: " << totalDistance << endl;
+    cout << "Total Distance: " << fixed << setprecision(2) << totalDistance << endl;
 
     return totalDistance;
 }
-
+/**
+ * @brief Method that performs a depth first search to find the best path for the TSP problem to be able to be used by triangular approximation heuristic
+ * @param minimumSpanningTree Minimum spanning tree of the graph
+ * @param currentVertex Current vertex
+ * @param vertexVisitedStatus Map that contains the visited status of the vertices
+ * @param traversalSequence Order of the vertices visited
+ * @timecomplexity O(N) where N is the number of vertices in the graph
+ * */
 void Solver::triangularDfs(vector<Edge<string>*>& minimumSpanningTree, Vertex<string>* currentVertex, unordered_map<string, bool>& vertexVisitedStatus, vector<string>& traversalSequence) {
     vertexVisitedStatus[currentVertex->getInfo()] = true;
     traversalSequence.push_back(currentVertex->getInfo());
@@ -133,7 +183,14 @@ void Solver::triangularDfs(vector<Edge<string>*>& minimumSpanningTree, Vertex<st
         }
     }
 }
-vector<string> Solver::greedyHeuristic(Graph<string>* graph) {
+
+/**
+ * @brief Method that solves the TSP problem using the greedy heuristic
+ * @param graph Graph that contains the vertices and edges
+ * @return the path of the best solution
+ * @timecomplexity O(N^2) where N is the number of vertices in the graph
+ * */
+pair<vector<string>, double>  Solver::greedyHeuristic(Graph<string> *graph) {
     string currentVertex = "0";
     unordered_map<string, bool> visited;
     vector<string> path;
@@ -169,21 +226,26 @@ vector<string> Solver::greedyHeuristic(Graph<string>* graph) {
         totalDistance += haversine(graph->findVertex(path[path.size()-2])->getLatitude(), graph->findVertex(path[path.size()-2])->getLongitude(), graph->findVertex("0")->getLatitude(), graph->findVertex("0")->getLongitude());
     }
 
-    cout << "Path: ";
-    for(const auto& vertex : path) {
-        cout << vertex << " ";
-    }
-    cout << endl;
-
-    cout << "Total Distance: " << totalDistance << endl;
-
-    return path;
+    return make_pair(path, totalDistance);
 }
+
+/**
+ * @brief Method that calculates the cost of a path
+ * @param graph Graph that contains the vertices and edges
+ * @param path Path to calculate the cost
+ * @return the cost of the path
+ * @timecomplexity O(N) where N is the number of vertices in the graph
+ * */
 double Solver::getCost(Graph<string>* graph, const vector<string>& path) {
 
     return getDistance(graph, path);
 }
-
+/**
+ * @brief Method that generates a neighbor of a path
+ * @param path Path to generate the neighbor
+ * @return the neighbor of the path
+ * @timecomplexity O(1)
+ * */
 vector<string> Solver::getNeighbor(const vector<string>& path) {
     vector<string> newPath = path;
     int size = newPath.size();
@@ -193,7 +255,14 @@ vector<string> Solver::getNeighbor(const vector<string>& path) {
     return newPath;
 }
 
-
+/**
+ * @brief Method that calculates the acceptance probability
+ * @param currentCost Current cost of the path
+ * @param newCost New cost of the path
+ * @param temperature Temperature of the system
+ * @return the acceptance probability
+ * @timecomplexity O(1)
+ * */
 double Solver::acceptanceProbability(double currentCost, double newCost, double temperature) {
     if (newCost < currentCost) {
         return 1.0;
@@ -201,12 +270,17 @@ double Solver::acceptanceProbability(double currentCost, double newCost, double 
     return exp((currentCost - newCost) / temperature);
 }
 
-
-vector<string> Solver::simulatedAnnealing(Graph<string>* graph) {
+/**
+ * @brief Method that solves the TSP problem using the simulated annealing heuristic
+ * @param graph Graph that contains the vertices and edges
+ * @return the path of the best solution
+ * @timecomplexity O(N^2) where N is the number of vertices in the graph
+ * */
+pair<vector<string>, double> Solver::simulatedAnnealing(Graph<string> *graph) {
     double temperature = 10000.0;
     double coolingRate = 0.003;
-
-    vector<string> currentPath = greedyHeuristic(graph);
+    pair<vector<string>, double> result = greedyHeuristic(graph);
+    vector<string> currentPath = result.first;
     double currentCost = getCost(graph, currentPath);
 
     vector<string> bestPath = currentPath;
@@ -229,13 +303,5 @@ vector<string> Solver::simulatedAnnealing(Graph<string>* graph) {
         temperature *= 1 - coolingRate;
     }
 
-    cout << "Best Path: ";
-    for(const auto& vertex : bestPath) {
-        cout << vertex << " ";
-    }
-    cout << endl;
-
-    cout << "Best Cost: " << bestCost << endl;
-
-    return bestPath;
+    return make_pair(bestPath, bestCost);
 }

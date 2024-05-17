@@ -10,7 +10,9 @@
 #include "../data_structures/Graph.h"
 
 using namespace std;
-
+/**
+ * @brief Class that have all the possible solutions for the TSP problem
+ */
 class Solver {
 public:
     double bestCost;
@@ -25,7 +27,7 @@ public:
 
     double triangularApproximation(Graph<string> *graph);
 
-    vector<string> greedyHeuristic(Graph<string> *graph);
+    pair<vector<std::string>, double> greedyHeuristic(Graph<string> *graph);
 
     double getCost(Graph<string> *graph, const vector<string> &path);
 
@@ -33,7 +35,9 @@ public:
 
     double acceptanceProbability(double currentCost, double newCost, double temperature);
 
-    vector<string> simulatedAnnealing(Graph<string>* graph);
+    pair<vector<std::string>, double> simulatedAnnealing(Graph<string> *graph);
+
+    double haversine(double lat1, double lon1, double lat2, double lon2);
 };
 
 

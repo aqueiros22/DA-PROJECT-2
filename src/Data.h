@@ -15,9 +15,15 @@
 using namespace std;
 
 
+/**
+ * @brief Class that stores the graph read from the csv files
 
+ */
 class Data {
 private:
+    /**
+     * @brief A point to the graph that stores the vertices and edges read from the csv files for tsp
+     */
     Graph<string>* graph;
 public:
     Data();

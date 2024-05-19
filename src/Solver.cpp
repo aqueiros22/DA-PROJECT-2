@@ -6,7 +6,10 @@
 #include "Solver.h"
 #include <cmath>
 #include <unordered_map>
+#include <unordered_set>
+#include <iostream>
 #include <iomanip>
+#include <queue>
 
 #define R 6371.0
 
@@ -305,3 +308,101 @@ pair<vector<string>, double> Solver::simulatedAnnealing(Graph<string> *graph) {
 
     return make_pair(bestPath, bestCost);
 }
+/**
+ * @brief Method that solves the TSP problem using the real world heuristic
+ * @param graph Graph that contains the vertices and edges
+ * @param startVertex Vertex to start the path
+ * @timecomplexity O(2^N) where N is the number of vertices in the graph
+ * */
+void Solver::realWorldTSP(Graph<string>* graph, string startVertex) {
+    vector<Vertex<string>*> path;
+
+    if (!isGraphConnected(graph)) {
+        cout << "Não existem caminhos que conectem todos os vértices!!!" << endl;
+        return;
+    }
+
+    Vertex<string>* start = graph->findVertex(startVertex);
+    if (start == nullptr) {
+        cout << "O vértice de origem fornecido não existe!" << endl;
+        return;
+    }
+
+    start->setVisited(true);
+    path.push_back(start);
+    resolveTSP(graph, start, 0, path, start);
+
+    if (bestPath.empty()) {
+        cout << "Nenhum caminho viável foi encontrado!" << endl;
+    } else {
+        cout << "Best cost: " << bestCost << endl;
+        cout << "Best path: ";
+        for (auto i : bestPath) {
+            cout << i->getInfo() << " ";
+        }
+        cout << endl;
+    }
+}
+/**
+ * @brief Method that checks if the graph is connected
+ * @param graph Graph that contains the vertices and edges
+ * @return true if the graph is connected, false otherwise
+ * @timecomplexity O(N) where N is the number of vertices in the graph
+ * */
+bool Solver::isGraphConnected(Graph<string>* graph) {
+    if (graph->getNumVertex() == 0) return true;
+
+    unordered_set<Vertex<string>*> visited;
+    queue<Vertex<string>*> q;
+
+    Vertex<string>* start = graph->getVertexSet()[0];
+    q.push(start);
+    visited.insert(start);
+
+    while (!q.empty()) {
+        Vertex<string>* v = q.front();
+        q.pop();
+        for (auto& neighbor : v->getAdj()) {
+            Vertex<string>* dest = neighbor->getDest();
+            if (visited.find(dest) == visited.end()) {
+                visited.insert(dest);
+                q.push(dest);
+            }
+        }
+    }
+
+    return visited.size() == graph->getNumVertex();
+}
+/**
+ * @brief Method that resolves the TSP problem
+ * @param graph Graph that contains the vertices and edges
+ * @param current Current vertex
+ * @param cost Current cost of the path
+ * @param path Current path
+ * @param start Start vertex
+ * @timecomplexity O(2^N) where N is the number of vertices in the graph
+ * */
+void Solver::resolveTSP(Graph<string>* graph, Vertex<string>* current, double cost, vector<Vertex<string>*> &path, Vertex<string>* start) {
+    if (cost >= bestCost) {
+        return;
+    }
+
+    if (path.size() == graph->getNumVertex() && current == start) {
+        bestCost = cost;
+        bestPath = path;
+        return;
+    }
+
+    for (auto& neighbor : current->getAdj()) {
+        Vertex<string>* dest = neighbor->getDest();
+        double weight = neighbor->getWeight();
+
+        if (!dest->isVisited()) {
+            dest->setVisited(true);
+            path.push_back(dest);
+            resolveTSP(graph, dest, cost + weight, path, start);
+            dest->setVisited(false);
+            path.pop_back();
+        }
+    }
+};

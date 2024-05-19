@@ -2,6 +2,7 @@
 // Created by aqueiros_22 on 06-05-2024.
 //
 #include <iostream>
+#include <iomanip>
 #include "Menu.h"
 #include "Solver.h"
 
@@ -104,8 +105,10 @@ void Menu::readRealWorldGraph() {
  * */
 void Menu::actionMenu() {
     int option;
-    clock_t start, end; // Declare variables here
+    clock_t start, end;
     pair<vector<string>, double> result;
+    string startVertex;
+    int count = 0;
 
     do {
         cout << "Choose an action:" << endl;
@@ -114,6 +117,7 @@ void Menu::actionMenu() {
         cout << "3. Triangular Approximation Heuristic" << endl;
         cout << "4. Greedy Heuristic" << endl;
         cout << "5. Simulated Annealing" << endl;
+        cout << "6. Real Word" << endl;
         cout << "0. Exit" << endl;
         cin >> option;
 
@@ -139,11 +143,17 @@ void Menu::actionMenu() {
                 end = clock();
                 cout << "Time: " << (double)(end - start) / CLOCKS_PER_SEC << "s" << endl;
                 cout << "Path: ";
-                for (auto &i : result.first) {
-                    cout << i << " ";
+                for(const auto& vertex : result.first) {
+                    cout << vertex << " ";
+                    count++;
+                    if(count % 50 == 0) {
+                        cout << endl;
+                    }
                 }
+
                 cout << endl;
-                cout << "Cost: " << result.second << endl;
+                cout << "Cost: " << fixed << setprecision(2) << result.second << endl;
+
                 break;
             case 5:
                 start = clock();
@@ -151,13 +161,23 @@ void Menu::actionMenu() {
                 end = clock();
                 cout << "Time: " << (double)(end - start) / CLOCKS_PER_SEC << "s" << endl;
                 cout << "Path: ";
-                for (auto &i : result.first) {
-                    cout << i << " ";
+                for(const auto& vertex : result.first) {
+                    cout << vertex << " ";
+                    count++;
+                    if(count % 50 == 0) {
+                        cout << endl;
+                    }
                 }
-                cout << endl;
-                cout << "Cost: " << result.second << endl;
+                cout << "Cost: " << fixed << setprecision(2) << result.second << endl;
                 break;
-
+            case 6:
+                cout << "Enter the start vertex for the real-world TSP: ";
+                cin >> startVertex;
+                start = clock();
+                Solver().realWorldTSP(data.getGraph(), startVertex);
+                end = clock();
+                cout << "Time: " << (double)(end - start) / CLOCKS_PER_SEC << "s" << endl;
+                break;
         }
     } while (option != 0);
 }

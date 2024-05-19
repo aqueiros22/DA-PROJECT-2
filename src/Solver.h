@@ -38,6 +38,11 @@ public:
     pair<vector<std::string>, double> simulatedAnnealing(Graph<string> *graph);
 
     double haversine(double lat1, double lon1, double lat2, double lon2);
+
+    void realWorldTSP(Graph<string>* graph, string startVertex);
+    bool isGraphConnected(Graph<string>* graph);
+    void resolveTSP(Graph<string> *graph, Vertex<string> *current, double cost, vector<Vertex<string> *> &path,
+                    Vertex<string> *start);
 };
 
 

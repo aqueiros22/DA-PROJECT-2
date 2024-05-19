@@ -1,0 +1,98 @@
+\hypertarget{classData}{}\doxysection{Data Class Reference}
+\label{classData}\index{Data@{Data}}
+
+
+Class that stores the graph read from the csv files.  
+
+
+
+
+{\ttfamily \#include $<$Data.\+h$>$}
+
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classData_af11f741cb7f587e2e495452a8905a22a}\label{classData_af11f741cb7f587e2e495452a8905a22a}} 
+{\bfseries Data} ()
+\begin{DoxyCompactList}\small\item\em Constructor of the \mbox{\hyperlink{classData}{Data}} class. \end{DoxyCompactList}\item 
+Graph$<$ string $>$ $\ast$ \mbox{\hyperlink{classData_a09221d4646ceee8c7a66d8bf66546c90}{get\+Graph}} ()
+\begin{DoxyCompactList}\small\item\em Method that returns the graph. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classData_a09eadd30e3c761878832404bb096558f}\label{classData_a09eadd30e3c761878832404bb096558f}} 
+void {\bfseries clear\+Graph} ()
+\begin{DoxyCompactList}\small\item\em Method that clears the graph @timecomplexity O(1) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classData_ac81cf605fb9b7a5a63915e326c0d16b2}{read\+Toy\+Graphs}} (int x)
+\begin{DoxyCompactList}\small\item\em Method that reads the toy graphs. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classData_a22ed8427975ad201678c23956bd6ee13}{read\+Extra}} (int x)
+\begin{DoxyCompactList}\small\item\em Method that reads the extra fully connected graphs. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classData_a2f67f884032b674bf972805009797700}{read\+Real}} (int x)
+\begin{DoxyCompactList}\small\item\em Method that reads the real-\/world graphs. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Class that stores the graph read from the csv files. 
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classData_a09221d4646ceee8c7a66d8bf66546c90}\label{classData_a09221d4646ceee8c7a66d8bf66546c90}} 
+\index{Data@{Data}!getGraph@{getGraph}}
+\index{getGraph@{getGraph}!Data@{Data}}
+\doxysubsubsection{\texorpdfstring{getGraph()}{getGraph()}}
+{\footnotesize\ttfamily Graph$<$ string $>$ $\ast$ Data\+::get\+Graph (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Method that returns the graph. 
+
+\begin{DoxyReturn}{Returns}
+the graph @timecomplexity O(1) 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classData_a22ed8427975ad201678c23956bd6ee13}\label{classData_a22ed8427975ad201678c23956bd6ee13}} 
+\index{Data@{Data}!readExtra@{readExtra}}
+\index{readExtra@{readExtra}!Data@{Data}}
+\doxysubsubsection{\texorpdfstring{readExtra()}{readExtra()}}
+{\footnotesize\ttfamily void Data\+::read\+Extra (\begin{DoxyParamCaption}\item[{int}]{x }\end{DoxyParamCaption})}
+
+
+
+Method that reads the extra fully connected graphs. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & the option of the extra fully connected graph to read @timecomplexity O(n) where n is the number of vertices in the graph \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classData_a2f67f884032b674bf972805009797700}\label{classData_a2f67f884032b674bf972805009797700}} 
+\index{Data@{Data}!readReal@{readReal}}
+\index{readReal@{readReal}!Data@{Data}}
+\doxysubsubsection{\texorpdfstring{readReal()}{readReal()}}
+{\footnotesize\ttfamily void Data\+::read\+Real (\begin{DoxyParamCaption}\item[{int}]{x }\end{DoxyParamCaption})}
+
+
+
+Method that reads the real-\/world graphs. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & the option of the real-\/world graph to read @timecomplexity O(n) where n is the number of vertices in the graph \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classData_ac81cf605fb9b7a5a63915e326c0d16b2}\label{classData_ac81cf605fb9b7a5a63915e326c0d16b2}} 
+\index{Data@{Data}!readToyGraphs@{readToyGraphs}}
+\index{readToyGraphs@{readToyGraphs}!Data@{Data}}
+\doxysubsubsection{\texorpdfstring{readToyGraphs()}{readToyGraphs()}}
+{\footnotesize\ttfamily void Data\+::read\+Toy\+Graphs (\begin{DoxyParamCaption}\item[{int}]{x }\end{DoxyParamCaption})}
+
+
+
+Method that reads the toy graphs. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & the option of the toy graph to read @timecomplexity O(n) where n is the number of vertices in the graph \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+/home/aqueiros\+\_\+22/\+Secretária/\+Projeto\+\_\+\+DA2/src/Data.\+h\item 
+/home/aqueiros\+\_\+22/\+Secretária/\+Projeto\+\_\+\+DA2/src/Data.\+cpp\end{DoxyCompactItemize}

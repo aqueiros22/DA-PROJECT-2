@@ -1,0 +1,52 @@
+\hypertarget{Solver_8h_source}{}\doxysection{Solver.\+h}
+\label{Solver_8h_source}\index{/home/aqueiros\_22/Secretária/Projeto\_DA2/src/Solver.h@{/home/aqueiros\_22/Secretária/Projeto\_DA2/src/Solver.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{1 \textcolor{comment}{//}}
+\DoxyCodeLine{2 \textcolor{comment}{// Created by miguel on 08-\/05-\/2024.}}
+\DoxyCodeLine{3 \textcolor{comment}{//}}
+\DoxyCodeLine{4 }
+\DoxyCodeLine{5 \textcolor{preprocessor}{\#ifndef PROJETO\_DA\_2\_SOLVER\_H}}
+\DoxyCodeLine{6 \textcolor{preprocessor}{\#define PROJETO\_DA\_2\_SOLVER\_H}}
+\DoxyCodeLine{7 }
+\DoxyCodeLine{8 }
+\DoxyCodeLine{9 \textcolor{preprocessor}{\#include <unordered\_map>}}
+\DoxyCodeLine{10 \textcolor{preprocessor}{\#include "{}../data\_structures/Graph.h"{}}}
+\DoxyCodeLine{11 }
+\DoxyCodeLine{12 \textcolor{keyword}{using namespace }std;}
+\DoxyCodeLine{16 \textcolor{keyword}{class }\mbox{\hyperlink{classSolver}{Solver}} \{}
+\DoxyCodeLine{17 \textcolor{keyword}{public}:}
+\DoxyCodeLine{18     \textcolor{keywordtype}{double} bestCost;}
+\DoxyCodeLine{19     vector<Vertex<string>*> bestPath;}
+\DoxyCodeLine{20     \mbox{\hyperlink{classSolver_a9dfe7ae9ce617e8a6398be34284c907a}{Solver}}();}
+\DoxyCodeLine{21     \textcolor{keywordtype}{double} \mbox{\hyperlink{classSolver_aae2a284b79536b53e36b46be69821562}{tspBacktracking}}(Graph <string>* graph );}
+\DoxyCodeLine{22     \textcolor{keywordtype}{void} \mbox{\hyperlink{classSolver_afdf2ed6c8c3978c97173a4274af2e86d}{backtrackingDfs}}(Graph<string>* graph, Vertex<string>* current, \textcolor{keywordtype}{double} cost, vector<Vertex<string>*> \&path);}
+\DoxyCodeLine{23 }
+\DoxyCodeLine{24     \textcolor{keywordtype}{double} \mbox{\hyperlink{classSolver_af3ca65f025e482c72aff2dbd36cc7ca4}{getDistance}}(Graph<string> *graph, \textcolor{keyword}{const} vector<string> \&path);}
+\DoxyCodeLine{25 }
+\DoxyCodeLine{26     \textcolor{keywordtype}{void} \mbox{\hyperlink{classSolver_a6408d1e9d05fa09feb57fc353937d295}{triangularDfs}}(vector<Edge<string>*>\& mst, Vertex<string>* vertex, unordered\_map<string, bool>\& visited, vector<string>\& preorder);}
+\DoxyCodeLine{27 }
+\DoxyCodeLine{28     \textcolor{keywordtype}{double} \mbox{\hyperlink{classSolver_a40a06a1afbf52dd640f655827d76f271}{triangularApproximation}}(Graph<string> *graph);}
+\DoxyCodeLine{29 }
+\DoxyCodeLine{30     pair<vector<std::string>, \textcolor{keywordtype}{double}> \mbox{\hyperlink{classSolver_aafae22ac8dea2d696de70315d19f1def}{greedyHeuristic}}(Graph<string> *graph);}
+\DoxyCodeLine{31 }
+\DoxyCodeLine{32     \textcolor{keywordtype}{double} \mbox{\hyperlink{classSolver_a3397edebaa646afd798ca9191fde77a8}{getCost}}(Graph<string> *graph, \textcolor{keyword}{const} vector<string> \&path);}
+\DoxyCodeLine{33 }
+\DoxyCodeLine{34     vector<string> \mbox{\hyperlink{classSolver_a3fe74224ce60050e136b24ddf23bd456}{getNeighbor}}(\textcolor{keyword}{const} vector<string> \&path);}
+\DoxyCodeLine{35 }
+\DoxyCodeLine{36     \textcolor{keywordtype}{double} \mbox{\hyperlink{classSolver_af9ffc16ca7d01e42e9ef143d99035beb}{acceptanceProbability}}(\textcolor{keywordtype}{double} currentCost, \textcolor{keywordtype}{double} newCost, \textcolor{keywordtype}{double} temperature);}
+\DoxyCodeLine{37 }
+\DoxyCodeLine{38     pair<vector<std::string>, \textcolor{keywordtype}{double}> \mbox{\hyperlink{classSolver_a0a9a68253efa194576d42577bc7274b2}{simulatedAnnealing}}(Graph<string> *graph);}
+\DoxyCodeLine{39 }
+\DoxyCodeLine{40     \textcolor{keywordtype}{double} \mbox{\hyperlink{classSolver_a0dfe0efb764f0d7ec1a80bd0cea2906c}{haversine}}(\textcolor{keywordtype}{double} lat1, \textcolor{keywordtype}{double} lon1, \textcolor{keywordtype}{double} lat2, \textcolor{keywordtype}{double} lon2);}
+\DoxyCodeLine{41 }
+\DoxyCodeLine{42     \textcolor{keywordtype}{double} \mbox{\hyperlink{classSolver_a99f9276f7efc02d0d852a0941380f411}{calculateTotalDistance}}(vector<string>\& path, Graph<string>* graph);}
+\DoxyCodeLine{43     vector<Edge<string>*> \mbox{\hyperlink{classSolver_a942e294b915a5b53f11b60dcd393f150}{findMinWeightPMatching}}(Graph<string>* graph, \textcolor{keyword}{const} vector<string>\& odd\_degree\_vertices);}
+\DoxyCodeLine{44     vector<string> \mbox{\hyperlink{classSolver_a6c444698011d7025b1ba4f18680e3466}{EulerianTour}}(\textcolor{keywordtype}{string} source, Graph<string>* graph);}
+\DoxyCodeLine{45     \textcolor{keywordtype}{void} \mbox{\hyperlink{classSolver_add8a4236260151dfdc817d28db5ab673}{tsp\_cristopher}}(Graph<string>* graph, \textcolor{keywordtype}{string} source);}
+\DoxyCodeLine{46 \};}
+\DoxyCodeLine{47 }
+\DoxyCodeLine{48 }
+\DoxyCodeLine{49 \textcolor{preprocessor}{\#endif }\textcolor{comment}{//PROJETO\_DA\_2\_SOLVER\_H}}
+
+\end{DoxyCode}

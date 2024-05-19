@@ -419,7 +419,6 @@ void Solver::tsp_cristopher(Graph<string>* graph, string source) {
 
     vector<Edge<string>*> min_weight_p_matching = findMinWeightPMatching(graph, odd_degree_vertices);
 
-    // Create a new graph that is the union of the MST and the MWPM
     Graph<string>* multigraph = new Graph<string>(*graph);
     for (auto& edge : min_weight_p_matching) {
         multigraph->addEdge(edge->getOrig()->getInfo(), edge->getDest()->getInfo(), edge->getWeight());
@@ -439,13 +438,19 @@ void Solver::tsp_cristopher(Graph<string>* graph, string source) {
 
     double total_distance = calculateTotalDistance(tsp_tour, graph);
     if (total_distance == 0) {
-        cout << "No TSP tour found." << endl;
+        cout << "No solution found" << endl;
         return;
     }
-    cout << "TSP tour: ";
+    cout << "Path: ";
+    int count = 0;
     for (auto& vertex : tsp_tour) {
         cout << vertex << " ";
+        count++;
+        if (count % 50 == 0) {
+            cout << endl;
+        }
     }
+
     cout << "\nTotal distance: " << total_distance << endl;
 
     delete multigraph;

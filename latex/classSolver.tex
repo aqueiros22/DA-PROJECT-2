@@ -1,0 +1,366 @@
+\hypertarget{classSolver}{}\doxysection{Solver Class Reference}
+\label{classSolver}\index{Solver@{Solver}}
+
+
+Class that have all the possible solutions for the TSP problem.  
+
+
+
+
+{\ttfamily \#include $<$Solver.\+h$>$}
+
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classSolver_a9dfe7ae9ce617e8a6398be34284c907a}\label{classSolver_a9dfe7ae9ce617e8a6398be34284c907a}} 
+{\bfseries Solver} ()
+\begin{DoxyCompactList}\small\item\em Constructor of the \mbox{\hyperlink{classSolver}{Solver}} class. \end{DoxyCompactList}\item 
+double \mbox{\hyperlink{classSolver_aae2a284b79536b53e36b46be69821562}{tsp\+Backtracking}} (Graph$<$ string $>$ $\ast$graph)
+\begin{DoxyCompactList}\small\item\em Method that solves the TSP problem using backtracking. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSolver_afdf2ed6c8c3978c97173a4274af2e86d}{backtracking\+Dfs}} (Graph$<$ string $>$ $\ast$graph, Vertex$<$ string $>$ $\ast$current, double cost, vector$<$ Vertex$<$ string $>$ $\ast$ $>$ \&path)
+\begin{DoxyCompactList}\small\item\em Method that performs a depth first search to find the best path for the TSP problem. \end{DoxyCompactList}\item 
+double \mbox{\hyperlink{classSolver_af3ca65f025e482c72aff2dbd36cc7ca4}{get\+Distance}} (Graph$<$ string $>$ $\ast$graph, const vector$<$ string $>$ \&path)
+\begin{DoxyCompactList}\small\item\em Method that calculates the distance of a path. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSolver_a6408d1e9d05fa09feb57fc353937d295}{triangular\+Dfs}} (vector$<$ Edge$<$ string $>$ $\ast$ $>$ \&mst, Vertex$<$ string $>$ $\ast$vertex, unordered\+\_\+map$<$ string, bool $>$ \&visited, vector$<$ string $>$ \&preorder)
+\begin{DoxyCompactList}\small\item\em Method that performs a depth first search to find the best path for the TSP problem to be able to be used by triangular approximation heuristic. \end{DoxyCompactList}\item 
+double \mbox{\hyperlink{classSolver_a40a06a1afbf52dd640f655827d76f271}{triangular\+Approximation}} (Graph$<$ string $>$ $\ast$graph)
+\begin{DoxyCompactList}\small\item\em Method that solves the TSP problem using the triangular approximation heuristic. \end{DoxyCompactList}\item 
+pair$<$ vector$<$ std\+::string $>$, double $>$ \mbox{\hyperlink{classSolver_aafae22ac8dea2d696de70315d19f1def}{greedy\+Heuristic}} (Graph$<$ string $>$ $\ast$graph)
+\begin{DoxyCompactList}\small\item\em Method that solves the TSP problem using the greedy heuristic. \end{DoxyCompactList}\item 
+double \mbox{\hyperlink{classSolver_a3397edebaa646afd798ca9191fde77a8}{get\+Cost}} (Graph$<$ string $>$ $\ast$graph, const vector$<$ string $>$ \&path)
+\begin{DoxyCompactList}\small\item\em Method that calculates the cost of a path. \end{DoxyCompactList}\item 
+vector$<$ string $>$ \mbox{\hyperlink{classSolver_a3fe74224ce60050e136b24ddf23bd456}{get\+Neighbor}} (const vector$<$ string $>$ \&path)
+\begin{DoxyCompactList}\small\item\em Method that generates a neighbor of a path. \end{DoxyCompactList}\item 
+double \mbox{\hyperlink{classSolver_af9ffc16ca7d01e42e9ef143d99035beb}{acceptance\+Probability}} (double current\+Cost, double new\+Cost, double temperature)
+\begin{DoxyCompactList}\small\item\em Method that calculates the acceptance probability. \end{DoxyCompactList}\item 
+pair$<$ vector$<$ std\+::string $>$, double $>$ \mbox{\hyperlink{classSolver_a0a9a68253efa194576d42577bc7274b2}{simulated\+Annealing}} (Graph$<$ string $>$ $\ast$graph)
+\begin{DoxyCompactList}\small\item\em Method that solves the TSP problem using the simulated annealing heuristic. \end{DoxyCompactList}\item 
+double \mbox{\hyperlink{classSolver_a0dfe0efb764f0d7ec1a80bd0cea2906c}{haversine}} (double lat1, double lon1, double lat2, double lon2)
+\begin{DoxyCompactList}\small\item\em Method that calculates the distance between two points using the haversine formula. \end{DoxyCompactList}\item 
+double \mbox{\hyperlink{classSolver_a99f9276f7efc02d0d852a0941380f411}{calculate\+Total\+Distance}} (vector$<$ string $>$ \&path, Graph$<$ string $>$ $\ast$graph)
+\begin{DoxyCompactList}\small\item\em Method that calculates the total distance of a path. \end{DoxyCompactList}\item 
+vector$<$ Edge$<$ string $>$ $\ast$ $>$ \mbox{\hyperlink{classSolver_a942e294b915a5b53f11b60dcd393f150}{find\+Min\+Weight\+PMatching}} (Graph$<$ string $>$ $\ast$graph, const vector$<$ string $>$ \&odd\+\_\+degree\+\_\+vertices)
+\begin{DoxyCompactList}\small\item\em Method that finds the minimum weight perfect matching. \end{DoxyCompactList}\item 
+vector$<$ string $>$ \mbox{\hyperlink{classSolver_a6c444698011d7025b1ba4f18680e3466}{Eulerian\+Tour}} (string source, Graph$<$ string $>$ $\ast$graph)
+\begin{DoxyCompactList}\small\item\em Method that finds the Eulerian tour. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSolver_add8a4236260151dfdc817d28db5ab673}{tsp\+\_\+cristopher}} (Graph$<$ string $>$ $\ast$graph, string source)
+\begin{DoxyCompactList}\small\item\em Method that solves the TSP problem using Cristopher\textquotesingle{}s heuristic. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classSolver_a7939fcd8dbe8931dccd3e922049ea5de}\label{classSolver_a7939fcd8dbe8931dccd3e922049ea5de}} 
+double {\bfseries best\+Cost}
+\item 
+\mbox{\Hypertarget{classSolver_a7b06f91f031abfe2c2a9b3af40fae36a}\label{classSolver_a7b06f91f031abfe2c2a9b3af40fae36a}} 
+vector$<$ Vertex$<$ string $>$ $\ast$ $>$ {\bfseries best\+Path}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Class that have all the possible solutions for the TSP problem. 
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classSolver_af9ffc16ca7d01e42e9ef143d99035beb}\label{classSolver_af9ffc16ca7d01e42e9ef143d99035beb}} 
+\index{Solver@{Solver}!acceptanceProbability@{acceptanceProbability}}
+\index{acceptanceProbability@{acceptanceProbability}!Solver@{Solver}}
+\doxysubsubsection{\texorpdfstring{acceptanceProbability()}{acceptanceProbability()}}
+{\footnotesize\ttfamily double Solver\+::acceptance\+Probability (\begin{DoxyParamCaption}\item[{double}]{current\+Cost,  }\item[{double}]{new\+Cost,  }\item[{double}]{temperature }\end{DoxyParamCaption})}
+
+
+
+Method that calculates the acceptance probability. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em current\+Cost} & Current cost of the path \\
+\hline
+{\em new\+Cost} & New cost of the path \\
+\hline
+{\em temperature} & Temperature of the system \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+the acceptance probability @timecomplexity O(1) 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classSolver_afdf2ed6c8c3978c97173a4274af2e86d}\label{classSolver_afdf2ed6c8c3978c97173a4274af2e86d}} 
+\index{Solver@{Solver}!backtrackingDfs@{backtrackingDfs}}
+\index{backtrackingDfs@{backtrackingDfs}!Solver@{Solver}}
+\doxysubsubsection{\texorpdfstring{backtrackingDfs()}{backtrackingDfs()}}
+{\footnotesize\ttfamily void Solver\+::backtracking\+Dfs (\begin{DoxyParamCaption}\item[{Graph$<$ string $>$ $\ast$}]{graph,  }\item[{Vertex$<$ string $>$ $\ast$}]{current,  }\item[{double}]{cost,  }\item[{vector$<$ Vertex$<$ string $>$ $\ast$ $>$ \&}]{path }\end{DoxyParamCaption})}
+
+
+
+Method that performs a depth first search to find the best path for the TSP problem. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em graph} & Graph that contains the vertices and edges \\
+\hline
+{\em current} & Current vertex \\
+\hline
+{\em cost} & Current cost of the path \\
+\hline
+{\em path} & Current path @timecomplexity O(2$^\wedge$\+N) where N is the number of vertices in the graph \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classSolver_a99f9276f7efc02d0d852a0941380f411}\label{classSolver_a99f9276f7efc02d0d852a0941380f411}} 
+\index{Solver@{Solver}!calculateTotalDistance@{calculateTotalDistance}}
+\index{calculateTotalDistance@{calculateTotalDistance}!Solver@{Solver}}
+\doxysubsubsection{\texorpdfstring{calculateTotalDistance()}{calculateTotalDistance()}}
+{\footnotesize\ttfamily double Solver\+::calculate\+Total\+Distance (\begin{DoxyParamCaption}\item[{vector$<$ string $>$ \&}]{path,  }\item[{Graph$<$ string $>$ $\ast$}]{graph }\end{DoxyParamCaption})}
+
+
+
+Method that calculates the total distance of a path. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em path} & Path to calculate the distance \\
+\hline
+{\em graph} & Graph that contains the vertices and edges \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+the total distance of the path @timecomplexity O(\+N) where N is the number of vertices in the graph 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classSolver_a6c444698011d7025b1ba4f18680e3466}\label{classSolver_a6c444698011d7025b1ba4f18680e3466}} 
+\index{Solver@{Solver}!EulerianTour@{EulerianTour}}
+\index{EulerianTour@{EulerianTour}!Solver@{Solver}}
+\doxysubsubsection{\texorpdfstring{EulerianTour()}{EulerianTour()}}
+{\footnotesize\ttfamily vector$<$ string $>$ Solver\+::\+Eulerian\+Tour (\begin{DoxyParamCaption}\item[{string}]{source,  }\item[{Graph$<$ string $>$ $\ast$}]{graph }\end{DoxyParamCaption})}
+
+
+
+Method that finds the Eulerian tour. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em source} & Source vertex \\
+\hline
+{\em graph} & Graph that contains the vertices and edges \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+the Eulerian tour @timecomplexity O(\+N) where N is the number of vertices in the graph 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classSolver_a942e294b915a5b53f11b60dcd393f150}\label{classSolver_a942e294b915a5b53f11b60dcd393f150}} 
+\index{Solver@{Solver}!findMinWeightPMatching@{findMinWeightPMatching}}
+\index{findMinWeightPMatching@{findMinWeightPMatching}!Solver@{Solver}}
+\doxysubsubsection{\texorpdfstring{findMinWeightPMatching()}{findMinWeightPMatching()}}
+{\footnotesize\ttfamily vector$<$ Edge$<$ string $>$ $\ast$ $>$ Solver\+::find\+Min\+Weight\+PMatching (\begin{DoxyParamCaption}\item[{Graph$<$ string $>$ $\ast$}]{graph,  }\item[{const vector$<$ string $>$ \&}]{odd\+\_\+degree\+\_\+vertices }\end{DoxyParamCaption})}
+
+
+
+Method that finds the minimum weight perfect matching. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em graph} & Graph that contains the vertices and edges \\
+\hline
+{\em odd\+\_\+degree\+\_\+vertices} & Vertices with odd degree \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+the minimum weight perfect matching @timecomplexity O(\+N$^\wedge$2) where N is the number of vertices in the graph 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classSolver_a3397edebaa646afd798ca9191fde77a8}\label{classSolver_a3397edebaa646afd798ca9191fde77a8}} 
+\index{Solver@{Solver}!getCost@{getCost}}
+\index{getCost@{getCost}!Solver@{Solver}}
+\doxysubsubsection{\texorpdfstring{getCost()}{getCost()}}
+{\footnotesize\ttfamily double Solver\+::get\+Cost (\begin{DoxyParamCaption}\item[{Graph$<$ string $>$ $\ast$}]{graph,  }\item[{const vector$<$ string $>$ \&}]{path }\end{DoxyParamCaption})}
+
+
+
+Method that calculates the cost of a path. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em graph} & Graph that contains the vertices and edges \\
+\hline
+{\em path} & Path to calculate the cost \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+the cost of the path @timecomplexity O(\+N) where N is the number of vertices in the graph 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classSolver_af3ca65f025e482c72aff2dbd36cc7ca4}\label{classSolver_af3ca65f025e482c72aff2dbd36cc7ca4}} 
+\index{Solver@{Solver}!getDistance@{getDistance}}
+\index{getDistance@{getDistance}!Solver@{Solver}}
+\doxysubsubsection{\texorpdfstring{getDistance()}{getDistance()}}
+{\footnotesize\ttfamily double Solver\+::get\+Distance (\begin{DoxyParamCaption}\item[{Graph$<$ string $>$ $\ast$}]{graph,  }\item[{const vector$<$ string $>$ \&}]{route }\end{DoxyParamCaption})}
+
+
+
+Method that calculates the distance of a path. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em graph} & Graph that contains the vertices and edges \\
+\hline
+{\em route} & Path to calculate the distance \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+the distance of the path @timecomplexity O(\+N) where N is the number of vertices in the graph 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classSolver_a3fe74224ce60050e136b24ddf23bd456}\label{classSolver_a3fe74224ce60050e136b24ddf23bd456}} 
+\index{Solver@{Solver}!getNeighbor@{getNeighbor}}
+\index{getNeighbor@{getNeighbor}!Solver@{Solver}}
+\doxysubsubsection{\texorpdfstring{getNeighbor()}{getNeighbor()}}
+{\footnotesize\ttfamily vector$<$ string $>$ Solver\+::get\+Neighbor (\begin{DoxyParamCaption}\item[{const vector$<$ string $>$ \&}]{path }\end{DoxyParamCaption})}
+
+
+
+Method that generates a neighbor of a path. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em path} & Path to generate the neighbor \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+the neighbor of the path @timecomplexity O(1) 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classSolver_aafae22ac8dea2d696de70315d19f1def}\label{classSolver_aafae22ac8dea2d696de70315d19f1def}} 
+\index{Solver@{Solver}!greedyHeuristic@{greedyHeuristic}}
+\index{greedyHeuristic@{greedyHeuristic}!Solver@{Solver}}
+\doxysubsubsection{\texorpdfstring{greedyHeuristic()}{greedyHeuristic()}}
+{\footnotesize\ttfamily pair$<$ vector$<$ string $>$, double $>$ Solver\+::greedy\+Heuristic (\begin{DoxyParamCaption}\item[{Graph$<$ string $>$ $\ast$}]{graph }\end{DoxyParamCaption})}
+
+
+
+Method that solves the TSP problem using the greedy heuristic. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em graph} & Graph that contains the vertices and edges \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+the path of the best solution @timecomplexity O(\+N$^\wedge$2) where N is the number of vertices in the graph 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classSolver_a0dfe0efb764f0d7ec1a80bd0cea2906c}\label{classSolver_a0dfe0efb764f0d7ec1a80bd0cea2906c}} 
+\index{Solver@{Solver}!haversine@{haversine}}
+\index{haversine@{haversine}!Solver@{Solver}}
+\doxysubsubsection{\texorpdfstring{haversine()}{haversine()}}
+{\footnotesize\ttfamily double Solver\+::haversine (\begin{DoxyParamCaption}\item[{double}]{lat1,  }\item[{double}]{lon1,  }\item[{double}]{lat2,  }\item[{double}]{lon2 }\end{DoxyParamCaption})}
+
+
+
+Method that calculates the distance between two points using the haversine formula. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em lat1} & Latitude of the first point \\
+\hline
+{\em lon1} & Longitude of the first point \\
+\hline
+{\em lat2} & Latitude of the second point \\
+\hline
+{\em lon2} & Longitude of the second point \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+the distance between the two points @timecomplexity O(1) 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classSolver_a0a9a68253efa194576d42577bc7274b2}\label{classSolver_a0a9a68253efa194576d42577bc7274b2}} 
+\index{Solver@{Solver}!simulatedAnnealing@{simulatedAnnealing}}
+\index{simulatedAnnealing@{simulatedAnnealing}!Solver@{Solver}}
+\doxysubsubsection{\texorpdfstring{simulatedAnnealing()}{simulatedAnnealing()}}
+{\footnotesize\ttfamily pair$<$ vector$<$ string $>$, double $>$ Solver\+::simulated\+Annealing (\begin{DoxyParamCaption}\item[{Graph$<$ string $>$ $\ast$}]{graph }\end{DoxyParamCaption})}
+
+
+
+Method that solves the TSP problem using the simulated annealing heuristic. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em graph} & Graph that contains the vertices and edges \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+the path of the best solution @timecomplexity O(\+N$^\wedge$2) where N is the number of vertices in the graph 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classSolver_a40a06a1afbf52dd640f655827d76f271}\label{classSolver_a40a06a1afbf52dd640f655827d76f271}} 
+\index{Solver@{Solver}!triangularApproximation@{triangularApproximation}}
+\index{triangularApproximation@{triangularApproximation}!Solver@{Solver}}
+\doxysubsubsection{\texorpdfstring{triangularApproximation()}{triangularApproximation()}}
+{\footnotesize\ttfamily double Solver\+::triangular\+Approximation (\begin{DoxyParamCaption}\item[{Graph$<$ string $>$ $\ast$}]{graph }\end{DoxyParamCaption})}
+
+
+
+Method that solves the TSP problem using the triangular approximation heuristic. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em minimum\+Spanning\+Tree} & Minimum spanning tree of the graph \\
+\hline
+{\em current\+Vertex} & Current vertex \\
+\hline
+{\em vertex\+Visited\+Status} & Map that contains the visited status of the vertices \\
+\hline
+{\em traversal\+Order} & Order of the vertices visited @timecomplexity O(\+N) where N is the number of vertices in the graph \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classSolver_a6408d1e9d05fa09feb57fc353937d295}\label{classSolver_a6408d1e9d05fa09feb57fc353937d295}} 
+\index{Solver@{Solver}!triangularDfs@{triangularDfs}}
+\index{triangularDfs@{triangularDfs}!Solver@{Solver}}
+\doxysubsubsection{\texorpdfstring{triangularDfs()}{triangularDfs()}}
+{\footnotesize\ttfamily void Solver\+::triangular\+Dfs (\begin{DoxyParamCaption}\item[{vector$<$ Edge$<$ string $>$ $\ast$ $>$ \&}]{minimum\+Spanning\+Tree,  }\item[{Vertex$<$ string $>$ $\ast$}]{current\+Vertex,  }\item[{unordered\+\_\+map$<$ string, bool $>$ \&}]{vertex\+Visited\+Status,  }\item[{vector$<$ string $>$ \&}]{traversal\+Sequence }\end{DoxyParamCaption})}
+
+
+
+Method that performs a depth first search to find the best path for the TSP problem to be able to be used by triangular approximation heuristic. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em minimum\+Spanning\+Tree} & Minimum spanning tree of the graph \\
+\hline
+{\em current\+Vertex} & Current vertex \\
+\hline
+{\em vertex\+Visited\+Status} & Map that contains the visited status of the vertices \\
+\hline
+{\em traversal\+Sequence} & Order of the vertices visited @timecomplexity O(\+N) where N is the number of vertices in the graph \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classSolver_add8a4236260151dfdc817d28db5ab673}\label{classSolver_add8a4236260151dfdc817d28db5ab673}} 
+\index{Solver@{Solver}!tsp\_cristopher@{tsp\_cristopher}}
+\index{tsp\_cristopher@{tsp\_cristopher}!Solver@{Solver}}
+\doxysubsubsection{\texorpdfstring{tsp\_cristopher()}{tsp\_cristopher()}}
+{\footnotesize\ttfamily void Solver\+::tsp\+\_\+cristopher (\begin{DoxyParamCaption}\item[{Graph$<$ string $>$ $\ast$}]{graph,  }\item[{string}]{source }\end{DoxyParamCaption})}
+
+
+
+Method that solves the TSP problem using Cristopher\textquotesingle{}s heuristic. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em graph} & Graph that contains the vertices and edges \\
+\hline
+{\em source} & Source vertex @timecomplexity O(\+N$^\wedge$2) where N is the number of vertices in the graph \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classSolver_aae2a284b79536b53e36b46be69821562}\label{classSolver_aae2a284b79536b53e36b46be69821562}} 
+\index{Solver@{Solver}!tspBacktracking@{tspBacktracking}}
+\index{tspBacktracking@{tspBacktracking}!Solver@{Solver}}
+\doxysubsubsection{\texorpdfstring{tspBacktracking()}{tspBacktracking()}}
+{\footnotesize\ttfamily double Solver\+::tsp\+Backtracking (\begin{DoxyParamCaption}\item[{Graph$<$ string $>$ $\ast$}]{graph }\end{DoxyParamCaption})}
+
+
+
+Method that solves the TSP problem using backtracking. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em graph} & Graph that contains the vertices and edges \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+the cost of the best path @timecomplexity O(2$^\wedge$\+N) where N is the number of vertices in the graph 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+/home/aqueiros\+\_\+22/\+Secretária/\+Projeto\+\_\+\+DA2/src/Solver.\+h\item 
+/home/aqueiros\+\_\+22/\+Secretária/\+Projeto\+\_\+\+DA2/src/Solver.\+cpp\end{DoxyCompactItemize}

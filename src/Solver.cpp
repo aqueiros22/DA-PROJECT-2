@@ -10,6 +10,8 @@
 #include <iostream>
 #include <iomanip>
 #include <queue>
+#include <cfloat>
+#include <stack>
 
 #define R 6371.0
 
@@ -309,100 +311,145 @@ pair<vector<string>, double> Solver::simulatedAnnealing(Graph<string> *graph) {
     return make_pair(bestPath, bestCost);
 }
 /**
- * @brief Method that solves the TSP problem using the real world heuristic
+ * @brief Method that calculates the total distance of a path
+ * @param path Path to calculate the distance
  * @param graph Graph that contains the vertices and edges
- * @param startVertex Vertex to start the path
- * @timecomplexity O(2^N) where N is the number of vertices in the graph
- * */
-void Solver::realWorldTSP(Graph<string>* graph, string startVertex) {
-    vector<Vertex<string>*> path;
-
-    if (!isGraphConnected(graph)) {
-        cout << "Não existem caminhos que conectem todos os vértices!!!" << endl;
-        return;
-    }
-
-    Vertex<string>* start = graph->findVertex(startVertex);
-    if (start == nullptr) {
-        cout << "O vértice de origem fornecido não existe!" << endl;
-        return;
-    }
-
-    start->setVisited(true);
-    path.push_back(start);
-    resolveTSP(graph, start, 0, path, start);
-
-    if (bestPath.empty()) {
-        cout << "Nenhum caminho viável foi encontrado!" << endl;
-    } else {
-        cout << "Best cost: " << bestCost << endl;
-        cout << "Best path: ";
-        for (auto i : bestPath) {
-            cout << i->getInfo() << " ";
-        }
-        cout << endl;
-    }
-}
-/**
- * @brief Method that checks if the graph is connected
- * @param graph Graph that contains the vertices and edges
- * @return true if the graph is connected, false otherwise
+ * @return the total distance of the path
  * @timecomplexity O(N) where N is the number of vertices in the graph
  * */
-bool Solver::isGraphConnected(Graph<string>* graph) {
-    if (graph->getNumVertex() == 0) return true;
-
-    unordered_set<Vertex<string>*> visited;
-    queue<Vertex<string>*> q;
-
-    Vertex<string>* start = graph->getVertexSet()[0];
-    q.push(start);
-    visited.insert(start);
-
-    while (!q.empty()) {
-        Vertex<string>* v = q.front();
-        q.pop();
-        for (auto& neighbor : v->getAdj()) {
-            Vertex<string>* dest = neighbor->getDest();
-            if (visited.find(dest) == visited.end()) {
-                visited.insert(dest);
-                q.push(dest);
-            }
+double Solver::calculateTotalDistance(vector<string>& path, Graph<string>* graph) {
+    double totalDistance = 0.0;
+    for (int i = 0; i < path.size() - 1; i++) {
+        Edge<string>* edge = graph->findEdge(path[i], path[i+1]);
+        if (edge != nullptr) {
+            totalDistance += edge->getWeight();
         }
     }
-
-    return visited.size() == graph->getNumVertex();
+    return totalDistance;
 }
 /**
- * @brief Method that resolves the TSP problem
+ * @brief Method that finds the minimum weight perfect matching
  * @param graph Graph that contains the vertices and edges
- * @param current Current vertex
- * @param cost Current cost of the path
- * @param path Current path
- * @param start Start vertex
- * @timecomplexity O(2^N) where N is the number of vertices in the graph
+ * @param odd_degree_vertices Vertices with odd degree
+ * @return the minimum weight perfect matching
+ * @timecomplexity O(N^2) where N is the number of vertices in the graph
  * */
-void Solver::resolveTSP(Graph<string>* graph, Vertex<string>* current, double cost, vector<Vertex<string>*> &path, Vertex<string>* start) {
-    if (cost >= bestCost) {
-        return;
-    }
-
-    if (path.size() == graph->getNumVertex() && current == start) {
-        bestCost = cost;
-        bestPath = path;
-        return;
-    }
-
-    for (auto& neighbor : current->getAdj()) {
-        Vertex<string>* dest = neighbor->getDest();
-        double weight = neighbor->getWeight();
-
-        if (!dest->isVisited()) {
-            dest->setVisited(true);
-            path.push_back(dest);
-            resolveTSP(graph, dest, cost + weight, path, start);
-            dest->setVisited(false);
-            path.pop_back();
+vector<Edge<string>*> Solver::findMinWeightPMatching(Graph<string>* graph, const vector<string>& odd_degree_vertices) {
+    vector<Edge<string>*> minWeightPMatching;
+    int n = odd_degree_vertices.size();
+    vector<bool> used(n, false);
+    for(int i = 0; i < n; ++i){
+        if (used[i]) {
+            continue;
+        }
+        double minWeight = DBL_MAX;
+        int minWeightIndex = -1;
+        for(int j = i + 1; j < n; ++j){
+            if (!used[j]) {
+                double weight = graph->findEdge(odd_degree_vertices[i], odd_degree_vertices[j])->getWeight();
+                if(graph->findEdge(odd_degree_vertices[i], odd_degree_vertices[j]) == nullptr){
+                   return vector<Edge<string>*> {};
+                }
+                if (weight < minWeight) {
+                    minWeight = weight;
+                    minWeightIndex = j;
+                }
+            }
+        }
+        if(minWeightIndex != -1){
+            minWeightPMatching.push_back(graph->findEdge(odd_degree_vertices[i], odd_degree_vertices[minWeightIndex]));
+            used[i] = true;
+            used[minWeightIndex] = true;
         }
     }
-};
+    return minWeightPMatching;
+}
+/**
+ * @brief Method that finds the Eulerian tour
+ * @param source Source vertex
+ * @param graph Graph that contains the vertices and edges
+ * @return the Eulerian tour
+ * @timecomplexity O(N) where N is the number of vertices in the graph
+ * */
+vector<string> Solver::EulerianTour(string source, Graph<string>* graph) {
+    stack<string> curr_path;
+    vector<string> circuit;
+    curr_path.push(source);
+
+    string curr_v = source;
+    while (!curr_path.empty()) {
+
+        if (graph->findVertex(curr_v)->getAdj().empty()) {
+            circuit.push_back(curr_v);
+
+            curr_v = curr_path.top();
+            curr_path.pop();
+        }
+        else {
+
+            Vertex<string>* neighbor = graph->findVertex(curr_v)->getAdj().back()->getDest();
+
+            graph->removeEdge(curr_v, neighbor->getInfo());
+
+            curr_path.push(curr_v);
+
+
+            curr_v = neighbor->getInfo();
+        }
+    }
+    reverse(circuit.begin(), circuit.end());
+
+    return circuit;
+}
+/**
+ * @brief Method that solves the TSP problem using Cristopher's heuristic
+ * @param graph Graph that contains the vertices and edges
+ * @param source Source vertex
+ * @timecomplexity O(N^2) where N is the number of vertices in the graph
+ * */
+void Solver::tsp_cristopher(Graph<string>* graph, string source) {
+    vector<Edge<string>*> mst = graph->prim();
+
+    vector<string> odd_degree_vertices;
+    for (auto& vertex : graph->getVertexSet()) {
+        if (vertex->getAdj().size() % 2 != 0) {
+            odd_degree_vertices.push_back(vertex->getInfo());
+        }
+    }
+
+    vector<Edge<string>*> min_weight_p_matching = findMinWeightPMatching(graph, odd_degree_vertices);
+
+    // Create a new graph that is the union of the MST and the MWPM
+    Graph<string>* multigraph = new Graph<string>(*graph);
+    for (auto& edge : min_weight_p_matching) {
+        multigraph->addEdge(edge->getOrig()->getInfo(), edge->getDest()->getInfo(), edge->getWeight());
+    }
+
+    vector<string> eulerian_circuit = EulerianTour(source, multigraph);
+
+    vector<string> tsp_tour;
+    unordered_set<string> visited;
+    for (auto& vertex : eulerian_circuit) {
+        if (visited.find(vertex) == visited.end()) {
+            tsp_tour.push_back(vertex);
+            visited.insert(vertex);
+        }
+    }
+    tsp_tour.push_back(source);
+
+    double total_distance = calculateTotalDistance(tsp_tour, graph);
+    if (total_distance == 0) {
+        cout << "No TSP tour found." << endl;
+        return;
+    }
+    cout << "TSP tour: ";
+    for (auto& vertex : tsp_tour) {
+        cout << vertex << " ";
+    }
+    cout << "\nTotal distance: " << total_distance << endl;
+
+    delete multigraph;
+}
+
+
+

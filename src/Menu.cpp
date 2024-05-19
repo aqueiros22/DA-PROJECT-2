@@ -173,8 +173,14 @@ void Menu::actionMenu() {
             case 6:
                 cout << "Enter the start vertex for the real-world TSP: ";
                 cin >> startVertex;
+
+
+                if (data.getGraph()->findVertex(startVertex) == nullptr) {
+                    cout << "The entered vertex does not exist in the graph." << endl;
+                    return;
+                }
                 start = clock();
-                Solver().realWorldTSP(data.getGraph(), startVertex);
+                Solver().tsp_cristopher(data.getGraph(), startVertex);
                 end = clock();
                 cout << "Time: " << (double)(end - start) / CLOCKS_PER_SEC << "s" << endl;
                 break;

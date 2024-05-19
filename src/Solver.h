@@ -39,10 +39,10 @@ public:
 
     double haversine(double lat1, double lon1, double lat2, double lon2);
 
-    void realWorldTSP(Graph<string>* graph, string startVertex);
-    bool isGraphConnected(Graph<string>* graph);
-    void resolveTSP(Graph<string> *graph, Vertex<string> *current, double cost, vector<Vertex<string> *> &path,
-                    Vertex<string> *start);
+    double calculateTotalDistance(vector<string>& path, Graph<string>* graph);
+    vector<Edge<string>*> findMinWeightPMatching(Graph<string>* graph, const vector<string>& odd_degree_vertices);
+    vector<string> EulerianTour(string source, Graph<string>* graph);
+    void tsp_cristopher(Graph<string>* graph, string source);
 };
 
 
